@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f4efe6;
+  --color-paper: #fbf9f4;
+  --color-ink: #1d1a17;
+  --color-ink-soft: #2b2723;
+  --color-muted: #6b6258;
+  --color-line: #ddd4c6;
+  --color-tan: #a58a68;
+  --color-tan-deep: #7d6446;
+  --color-ok: #4f6b4a;
+  --color-warn: #8a6a2b;
+  --color-bad: #8e3b32;
+  --font-display: "Newsreader Variable", "Georgia", serif;
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-tan); color: white; }
+
+.font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+
+/* Buttons: square-ish, no shadows, no pills */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; padding: .65rem 1.4rem; border-radius: 2px;
+  font-size: .95rem; font-weight: 500; line-height: 1.2;
+  border: 1px solid var(--color-ink); transition: background-color .2s, color .2s, border-color .2s;
+  cursor: pointer;
+}
+.btn-primary { background: var(--color-ink); color: var(--color-cream); }
+.btn-primary:hover { background: var(--color-tan-deep); border-color: var(--color-tan-deep); }
+.btn-ghost { background: transparent; color: var(--color-ink); }
+.btn-ghost:hover { background: var(--color-ink); color: var(--color-cream); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-sm { min-height: 2.25rem; padding: .4rem .9rem; font-size: .85rem; }
+.btn-danger { color: var(--color-bad); border-color: var(--color-bad); background: transparent; }
+.btn-danger:hover { background: var(--color-bad); color: white; }
+
+.link-u { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--color-tan); transition: text-decoration-color .2s; }
+.link-u:hover { text-decoration-color: currentColor; }
+
+/* Form fields */
+.field { display: block; width: 100%; min-height: 2.9rem; padding: .6rem .8rem; background: var(--color-paper);
+  border: 1px solid var(--color-line); border-radius: 2px; font-size: 1rem; color: var(--color-ink); }
+.field:focus { outline: 2px solid var(--color-ink); outline-offset: 1px; border-color: var(--color-ink); }
+.field[aria-invalid="true"] { border-color: var(--color-bad); }
+.label { display: block; font-size: .85rem; font-weight: 500; margin-bottom: .35rem; }
+.hint { font-size: .8rem; color: var(--color-muted); }
+.err { font-size: .85rem; color: var(--color-bad); margin-top: .3rem; }
+
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--color-cream); }
+
+/* Status text indicators (restrained dot + label) */
+.status { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; white-space: nowrap; }
+.status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.status-pending { color: var(--color-warn); }
+.status-confirmed { color: var(--color-tan-deep); }
+.status-completed { color: var(--color-ok); }
+.status-cancelled { color: var(--color-muted); }
+.status-no_show { color: var(--color-bad); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
